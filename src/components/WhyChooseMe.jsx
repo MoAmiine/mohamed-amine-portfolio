@@ -1,12 +1,16 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { whyChoosePoints } from '../data/portfolioData';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function WhyChooseMe() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
+  const { whyChoosePoints, uiText } = getPortfolioData(lang);
+  const t = uiText.whyMe;
 
-  const headline = "CONCENTRÉ SUR UN CODE QUI DONNE DES RÉSULTATS.";
+  const headline = t.headline;
   const words = headline.split(" ");
 
   return (
@@ -20,7 +24,7 @@ export default function WhyChooseMe() {
         {/* Pill */}
         <div className="section-pill-light">
           <span className="text-[#10d9a0]">●</span>
-          <span>POURQUOI MOI</span>
+          <span>{t.pill}</span>
         </div>
 
         {/* Huge Blur-to-Sharp Headline */}
@@ -35,7 +39,7 @@ export default function WhyChooseMe() {
                 delay: i * 0.07,
                 ease: [0.16, 1, 0.3, 1]
               }}
-              className={i >= 4 ? "text-neutral-400" : "text-black"}
+              className={i >= t.splitIndex ? "text-neutral-400" : "text-black"}
             >
               {w}
             </motion.span>

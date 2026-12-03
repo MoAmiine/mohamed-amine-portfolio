@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { personalData } from '../data/portfolioData';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const { personalData, uiText } = getPortfolioData(lang);
+  const t = uiText.hero;
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -48,7 +52,7 @@ export default function Hero() {
       <div className="relative z-20 max-w-xs sm:max-w-sm mt-2 sm:mt-4">
         <div className="section-pill-dark mb-3 sm:mb-4 text-[10px] sm:text-xs">
           <span className="text-[#10d9a0]">●</span>
-          <span>DÉVELOPPEUR FULL-STACK</span>
+          <span>{t.pill}</span>
         </div>
         <p className="text-[11px] sm:text-[13px] font-bold text-neutral-300 uppercase tracking-widest leading-relaxed">
           {personalData.taglineSmall}
@@ -79,7 +83,7 @@ export default function Hero() {
           <div className="text-[11px] sm:text-sm font-mono font-bold tracking-[0.16em] sm:tracking-[0.2em] text-[#10d9a0] mb-2 sm:mb-3 flex items-center gap-2">
             <span>{personalData.year}</span>
             <span className="text-white/40">•</span>
-            <span>YOUCODE UM6P</span>
+            <span>{t.school}</span>
           </div>
           <h1 className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[7.2vw] font-display font-black tracking-[-0.05em] text-white leading-[0.9] uppercase break-words">
             MOHAMED AMINE<br />
@@ -99,7 +103,7 @@ export default function Hero() {
             </div>
             <div>
               <div className="text-[10px] sm:text-[11px] font-mono font-bold text-[#10d9a0] uppercase tracking-wider">
-                LET'S TALK
+                {t.letsTalk}
               </div>
               <div className="text-xs sm:text-sm font-bold text-white font-display">
                 {personalData.fullName}
@@ -113,7 +117,7 @@ export default function Hero() {
           <a
             href="#contact"
             className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#10d9a0] hover:bg-[#0fd098] text-black flex items-center justify-center font-bold transition-transform hover:scale-105 shrink-0"
-            title="Ouvrir le contact"
+            title={t.openContact}
           >
             <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </a>

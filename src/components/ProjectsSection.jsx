@@ -1,12 +1,16 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { projectsList } from '../data/portfolioData';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 export default function ProjectsSection({ onSelectProject }) {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
+  const { projectsList, uiText } = getPortfolioData(lang);
+  const t = uiText.projects;
 
   return (
     <section
@@ -21,12 +25,12 @@ export default function ProjectsSection({ onSelectProject }) {
           <div className="space-y-3">
             <div className="section-pill-light">
               <span className="text-[#10d9a0]">●</span>
-              <span>PORTFOLIO SÉLECTIONNÉ</span>
+              <span>{t.pill}</span>
             </div>
 
             <h2 className="text-4xl xs:text-5xl sm:text-7xl xl:text-8xl font-display font-black tracking-[-0.05em] leading-[0.9]">
-              <span>MES </span>
-              <span className="text-neutral-400">PROJETS.</span>
+              <span>{t.titlePart1}</span>
+              <span className="text-neutral-400">{t.titlePart2}</span>
             </h2>
           </div>
 
@@ -53,7 +57,7 @@ export default function ProjectsSection({ onSelectProject }) {
 
             {/* Label */}
             <span className="text-xs sm:text-[13px] font-display font-black uppercase tracking-[0.14em] text-white">
-              TOUS LES PROJETS
+              {t.allProjects}
             </span>
 
             {/* Project count pill */}

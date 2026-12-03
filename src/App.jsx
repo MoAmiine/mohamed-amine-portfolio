@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { getPortfolioData } from './data/portfolioData';
 import PageIntro from './components/PageIntro';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
@@ -17,11 +19,20 @@ import CvModal from './components/CvModal';
 import Toast from './components/Toast';
 import BackToTop from './components/BackToTop';
 
-export default function App() {
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedService, setSelectedService] = useState(null);
+function PortfolioContent() {
+  const { lang } = useLanguage();
+  const { projectsList, servicesData } = getPortfolioData(lang);
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [selectedServiceId, setSelectedServiceId] = useState(null);
   const [isCvOpen, setIsCvOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
+
+  const selectedProject = selectedProjectId
+    ? projectsList.find((p) => p.id === selectedProjectId) || null
+    : null;
+  const selectedService = selectedServiceId
+    ? servicesData.find((s) => s.id === selectedServiceId) || null
+    : null;
 
   // Initialize Lenis Smooth Scroll and guarantee scroll to top on reload
   useEffect(() => {
@@ -92,10 +103,10 @@ export default function App() {
       <AboutImpact />
 
       {/* 4. SERVICES / COMPÉTENCES (Near-Black Section with Numbered Rows) */}
-      <ServicesSection onSelectService={(s) => setSelectedService(s)} />
+      <ServicesSection onSelectService={(s) => setSelectedServiceId(s.id)} />
 
       {/* 5. PROJETS (Off-White Section with Asymmetric Polaroid Masonry) */}
-      <ProjectsSection onSelectProject={(p) => setSelectedProject(p)} />
+      <ProjectsSection onSelectProject={(p) => setSelectedProjectId(p.id)} />
 
       {/* 6. PROCESS / MA MÉTHODE (Near-Black Section with 4 Square Cards) */}
       <ProcessSection />
@@ -109,13 +120,13 @@ export default function App() {
       {/* Project Detail Modal */}
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectId(null)}
       />
 
       {/* Service Detail Modal */}
       <ServiceModal
         service={selectedService}
-        onClose={() => setSelectedService(null)}
+        onClose={() => setSelectedServiceId(null)}
       />
 
       {/* CV Preview & Download Modal */}
@@ -131,5 +142,13 @@ export default function App() {
       <BackToTop />
 
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioContent />
+    </LanguageProvider>
   );
 }

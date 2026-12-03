@@ -1,14 +1,18 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { servicesData } from '../data/portfolioData';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 export default function ServicesSection({ onSelectService }) {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
   const [hoveredIdx, setHoveredIdx] = useState(null);
+  const { lang } = useLanguage();
+  const { servicesData, uiText } = getPortfolioData(lang);
+  const t = uiText.services;
 
-  const titleWords = ["SERVICES", "WEB", "PUISSANTS", "POUR", "VOTRE", "MARQUE."];
+  const titleWords = t.titleWords;
 
   return (
     <section
@@ -23,7 +27,7 @@ export default function ServicesSection({ onSelectService }) {
           <div className="space-y-4">
             <div className="section-pill-dark">
               <span className="text-[#10d9a0]">●</span>
-              <span>MES SERVICES</span>
+              <span>{t.pill}</span>
             </div>
 
             <h2 className="text-3xl sm:text-6xl xl:text-7xl font-display font-black tracking-[-0.05em] leading-[0.95] flex flex-wrap gap-x-2 sm:gap-x-3 gap-y-1">
@@ -47,7 +51,7 @@ export default function ServicesSection({ onSelectService }) {
 
           <div className="text-[11px] font-mono text-neutral-500 uppercase tracking-widest hidden sm:flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#10d9a0]" />
-            <span>CLIQUEZ SUR UN SERVICE POUR LES DÉTAILS</span>
+            <span>{t.hint}</span>
           </div>
         </div>
 
@@ -108,7 +112,7 @@ export default function ServicesSection({ onSelectService }) {
                     }`}
                   />
                   <div className="absolute inset-0 bg-[#10d9a0]/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-black font-mono font-bold text-[10px]">
-                    <span className="bg-[#10d9a0] px-2 py-0.5 rounded-full shadow">OUVRIR</span>
+                    <span className="bg-[#10d9a0] px-2 py-0.5 rounded-full shadow">{t.openBtn}</span>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { processSteps } from '../data/portfolioData';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { Search, Layers, Code2, Rocket } from 'lucide-react';
 
 const processIcons = [Search, Layers, Code2, Rocket];
@@ -8,6 +9,9 @@ const processIcons = [Search, Layers, Code2, Rocket];
 export default function ProcessSection() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
+  const { processSteps, uiText } = getPortfolioData(lang);
+  const t = uiText.process;
 
   return (
     <section
@@ -21,12 +25,12 @@ export default function ProcessSection() {
         <div className="space-y-4">
           <div className="section-pill-dark">
             <span className="text-[#10d9a0]">●</span>
-            <span>MA MÉTHODE DE TRAVAIL</span>
+            <span>{t.pill}</span>
           </div>
 
           <h2 className="text-3xl sm:text-6xl xl:text-7xl font-display font-black tracking-[-0.05em] leading-[0.95] break-words">
-            <span>UN PROCESSUS RIGOUREUX </span>
-            <span className="text-neutral-500">DE BOUT EN BOUT.</span>
+            <span>{t.titlePart1}</span>
+            <span className="text-neutral-500">{t.titlePart2}</span>
           </h2>
         </div>
 

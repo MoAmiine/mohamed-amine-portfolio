@@ -1,5 +1,6 @@
 import React from 'react';
-import { marqueeTech } from '../data/portfolioData';
+import { marqueeTech, getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   ReactIcon, 
   NodeIcon, 
@@ -35,6 +36,8 @@ const iconMap = {
 };
 
 export default function TechMarquee() {
+  const { lang } = useLanguage();
+  const { uiText } = getPortfolioData(lang);
   const repeatedTech = [...marqueeTech, ...marqueeTech, ...marqueeTech];
 
   return (
@@ -44,7 +47,7 @@ export default function TechMarquee() {
       <div className="hidden sm:flex items-center gap-2 pl-8 pr-6 py-1 bg-[#f6f6f4] border-r border-neutral-300 z-10 shrink-0">
         <span className="w-2 h-2 rounded-full bg-[#10d9a0]"></span>
         <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-neutral-800">
-          STACK UTILISÉE
+          {uiText.marquee.label}
         </span>
       </div>
 

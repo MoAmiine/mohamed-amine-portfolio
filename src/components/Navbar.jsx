@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { personalData } from '../data/portfolioData';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { ArrowUpRight, X, Phone, Mail, Clock, Plus, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 
 export default function Navbar({ onOpenCv }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, setLang } = useLanguage();
+  const { personalData, uiText } = getPortfolioData(lang);
+  const t = uiText.nav;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,10 +21,10 @@ export default function Navbar({ onOpenCv }) {
   }, []);
 
   const navLinks = [
-    { label: "PROJETS", href: "#projects", num: "01" },
-    { label: "SERVICES", href: "#services", num: "02" },
-    { label: "MÉTHODE", href: "#process", num: "03" },
-    { label: "CONTACT", href: "#contact", num: "04" },
+    { label: t.projects, href: "#projects", num: "01" },
+    { label: t.services, href: "#services", num: "02" },
+    { label: t.process, href: "#process", num: "03" },
+    { label: t.contact, href: "#contact", num: "04" },
   ];
 
   const handleLinkClick = () => {
@@ -56,16 +60,46 @@ export default function Navbar({ onOpenCv }) {
             ))}
           </nav>
 
-          {/* Right Actions: GitHub & LinkedIn Quick Icons + CV + Discuter + Hamburger (Zone Verte - pulled all the way to the right) */}
-          <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+          {/* Right Actions: Language Switch + GitHub & LinkedIn Quick Icons + CV + Discuter + Hamburger */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 ml-auto">
+            {/* FR / EN Language Switcher */}
+            <div
+              className="inline-flex items-center p-0.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md"
+              role="group"
+              aria-label="Language switcher"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('fr')}
+                className={`px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  lang === 'fr'
+                    ? 'bg-[#10d9a0] text-black shadow-sm'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                FR
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#10d9a0] text-black shadow-sm'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             {/* GitHub Quick Link */}
             <a
               href={personalData.socials.github}
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/10 hover:border-[#10d9a0] text-neutral-300 hover:text-[#10d9a0] flex items-center justify-center transition-all bg-white/[0.04] cursor-pointer"
-              title="Profil GitHub"
-              aria-label="Profil GitHub"
+              title={t.githubTitle}
+              aria-label={t.githubTitle}
             >
               <GithubIcon className="w-4 h-4" />
             </a>
@@ -76,8 +110,8 @@ export default function Navbar({ onOpenCv }) {
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/10 hover:border-[#10d9a0] text-neutral-300 hover:text-[#10d9a0] flex items-center justify-center transition-all bg-white/[0.04] cursor-pointer"
-              title="Profil LinkedIn"
-              aria-label="Profil LinkedIn"
+              title={t.linkedinTitle}
+              aria-label={t.linkedinTitle}
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
@@ -86,8 +120,8 @@ export default function Navbar({ onOpenCv }) {
             <button
               onClick={onOpenCv}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/10 hover:border-[#10d9a0] text-neutral-300 hover:text-[#10d9a0] flex items-center justify-center transition-all bg-white/[0.04] cursor-pointer group"
-              title="Consulter mon CV (PDF)"
-              aria-label="Consulter mon CV"
+              title={t.cvTitle}
+              aria-label={t.cvAria}
             >
               <FileText className="w-4 h-4 group-hover:scale-110 transition-transform text-[#10d9a0]" />
             </button>
@@ -96,13 +130,13 @@ export default function Navbar({ onOpenCv }) {
               href="#contact"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/10 hover:border-[#10d9a0] text-xs font-bold uppercase tracking-wider text-white hover:text-[#10d9a0] transition-all"
             >
-              <span>DISCUTER</span>
+              <span>{t.discuss}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
             <button
               onClick={() => setMenuOpen(true)}
-              aria-label="Ouvrir le menu"
+              aria-label={t.openMenu}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/10 hover:border-[#10d9a0] bg-white/[0.04] flex flex-col items-center justify-center gap-1.5 text-white transition-all group cursor-pointer"
             >
               <span className="w-4 h-[1.5px] bg-white group-hover:bg-[#10d9a0] transition-colors"></span>
@@ -131,7 +165,7 @@ export default function Navbar({ onOpenCv }) {
 
               <button
                 onClick={() => setMenuOpen(false)}
-                aria-label="Fermer le menu"
+                aria-label={t.closeMenu}
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/10 hover:border-[#10d9a0] flex items-center justify-center text-white hover:text-[#10d9a0] transition-transform duration-300 hover:rotate-90 cursor-pointer"
               >
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -145,7 +179,7 @@ export default function Navbar({ onOpenCv }) {
               <div className="lg:col-span-7 space-y-3 sm:space-y-4">
                 <div className="text-[10px] sm:text-[11px] font-mono text-[#10d9a0] tracking-[0.2em] uppercase mb-4 sm:mb-6 flex items-center gap-2">
                   <Plus className="w-3.5 h-3.5" />
-                  <span>MENU PRINCIPAL</span>
+                  <span>{t.menuMain}</span>
                 </div>
 
                 <div className="space-y-2 sm:space-y-4">
@@ -171,12 +205,12 @@ export default function Navbar({ onOpenCv }) {
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6 sm:space-y-8 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-12">
                 <div className="space-y-4 sm:space-y-6">
                   <div className="text-[10px] sm:text-[11px] font-mono text-[#10d9a0] tracking-[0.2em] uppercase">
-                    INFORMATIONS & CONTACT
+                    {t.infoContact}
                   </div>
 
                   {/* Email */}
                   <div>
-                    <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono uppercase mb-1">Email professionnel</div>
+                    <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono uppercase mb-1">{t.proEmail}</div>
                     <a
                       href={`mailto:${personalData.email}`}
                       className="text-sm sm:text-lg font-mono font-bold lowercase text-white hover:text-[#10d9a0] transition-colors break-all sm:break-normal"
@@ -187,7 +221,7 @@ export default function Navbar({ onOpenCv }) {
 
                   {/* Phone */}
                   <div>
-                    <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono uppercase mb-1">Téléphone / WhatsApp</div>
+                    <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono uppercase mb-1">{t.phoneWhatsapp}</div>
                     <a
                       href={`tel:${personalData.phone}`}
                       className="text-sm sm:text-lg font-bold text-white hover:text-[#10d9a0] transition-colors"
@@ -208,7 +242,7 @@ export default function Navbar({ onOpenCv }) {
 
                 {/* Social Icons */}
                 <div>
-                  <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono uppercase mb-2.5 sm:mb-3">Réseaux & Code</div>
+                  <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono uppercase mb-2.5 sm:mb-3">{t.socialsCode}</div>
                   <div className="flex items-center gap-3">
                     <a
                       href={personalData.socials.github}
@@ -247,7 +281,7 @@ export default function Navbar({ onOpenCv }) {
             {/* Bottom Footer inside Menu */}
             <div className="border-t border-white/10 pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs text-neutral-500 font-mono gap-3 sm:gap-4 text-center sm:text-left">
               <span>{personalData.fullName} — {personalData.role}</span>
-              <span>{personalData.year} TOUS DROITS RÉSERVÉS</span>
+              <span>{personalData.year} {t.rightsReserved}</span>
             </div>
 
           </motion.div>

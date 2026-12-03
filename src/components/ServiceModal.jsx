@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, ArrowUpRight, Cpu, Layers, Sparkles } from 'lucide-react';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   ReactIcon, 
   NodeIcon, 
@@ -34,6 +36,10 @@ const techIconMap = {
 };
 
 export default function ServiceModal({ service, onClose }) {
+  const { lang } = useLanguage();
+  const { uiText } = getPortfolioData(lang);
+  const t = uiText.modals;
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -82,7 +88,7 @@ export default function ServiceModal({ service, onClose }) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            aria-label="Fermer la modale"
+            aria-label={t.closeAria}
             className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white transition-all cursor-pointer z-10"
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -91,10 +97,10 @@ export default function ServiceModal({ service, onClose }) {
           {/* Top Metadata */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4 pr-10">
             <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] font-mono font-bold bg-[#10d9a0]/15 text-[#10d9a0] border border-[#10d9a0]/30 uppercase">
-              {service.num} // EXPERTISE TECHNIQUE
+              {service.num} // {t.serviceTag}
             </span>
             <span className="text-[11px] sm:text-xs font-mono text-neutral-400">
-              DISPONIBLE EN MISSION & PRODUCTION
+              {t.serviceAvail}
             </span>
           </div>
 
@@ -122,7 +128,7 @@ export default function ServiceModal({ service, onClose }) {
           <div className="space-y-3 mb-6 sm:mb-8">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#10d9a0]" />
-              <span>PRÉSENTATION DU SERVICE</span>
+              <span>{t.serviceIntro}</span>
             </div>
             <p className="text-xs sm:text-sm md:text-[14px] text-neutral-300 leading-relaxed">
               {service.longDescription || service.description}
@@ -134,7 +140,7 @@ export default function ServiceModal({ service, onClose }) {
             <div className="space-y-3 mb-6 sm:mb-8">
               <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#10d9a0] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>CE QUI EST INCLUS DANS CE SERVICE</span>
+                <span>{t.serviceIncluded}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {service.deliverables.map((item, idx) => (
@@ -155,7 +161,7 @@ export default function ServiceModal({ service, onClose }) {
             <div className="space-y-3 mb-6 sm:mb-8">
               <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-2">
                 <Cpu className="w-4 h-4 text-[#10d9a0]" />
-                <span>TECHNOLOGIES & LOGOS OFFICIELS</span>
+                <span>{t.serviceLogos}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {service.technologies.map((tech, idx) => {
@@ -189,7 +195,7 @@ export default function ServiceModal({ service, onClose }) {
               onClick={handleDiscussClick}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-[#10d9a0] text-black hover:bg-[#0fd098] transition-colors shadow-lg cursor-pointer"
             >
-              <span>DISCUTER DE CE SERVICE</span>
+              <span>{t.discussService}</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
 
@@ -197,7 +203,7 @@ export default function ServiceModal({ service, onClose }) {
               onClick={onClose}
               className="text-xs font-mono text-neutral-500 hover:text-white transition-colors py-1 cursor-pointer"
             >
-              Fermer [ESC]
+              {t.closeEsc}
             </button>
           </div>
 

@@ -1,8 +1,13 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Layers } from 'lucide-react';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function ProjectModal({ project, onClose }) {
+  const { lang } = useLanguage();
+  const { uiText } = getPortfolioData(lang);
+  const t = uiText.modals;
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -41,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            aria-label="Fermer la modale"
+            aria-label={t.closeAria}
             className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white transition-all cursor-pointer z-10"
           >
             <X className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -82,7 +87,7 @@ export default function ProjectModal({ project, onClose }) {
           <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
             <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#10d9a0] flex items-center gap-2">
               <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              <span>SPÉCIFICATIONS TECHNIQUES & ARCHITECTURE</span>
+              <span>{t.techSpecs}</span>
             </div>
 
             <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/10 text-xs sm:text-sm text-neutral-300 leading-relaxed">
@@ -93,15 +98,15 @@ export default function ProjectModal({ project, onClose }) {
           {/* Tech Stack Chips */}
           <div className="space-y-2 sm:space-y-3 mb-6 sm:mb-8">
             <div className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-400">
-              TECHNOLOGIES UTILISÉES
+              {t.techUsed}
             </div>
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {project.tech.map((t) => (
+              {project.tech.map((tech) => (
                 <span
-                  key={t}
+                  key={tech}
                   className="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono bg-white/[0.04] border border-white/10 text-white"
                 >
-                  {t}
+                  {tech}
                 </span>
               ))}
             </div>
@@ -115,7 +120,7 @@ export default function ProjectModal({ project, onClose }) {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-[#10d9a0] text-black hover:bg-[#0fd098] transition-colors shadow-lg"
             >
-              <span>VOIR LE CODE SOURCE GITHUB</span>
+              <span>{t.viewGithub}</span>
               <ExternalLink className="w-4 h-4" />
             </a>
 
@@ -123,7 +128,7 @@ export default function ProjectModal({ project, onClose }) {
               onClick={onClose}
               className="text-xs font-mono text-neutral-500 hover:text-white transition-colors py-1 cursor-pointer"
             >
-              Fermer [ESC]
+              {t.closeEsc}
             </button>
           </div>
 

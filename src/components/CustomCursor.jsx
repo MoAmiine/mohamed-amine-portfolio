@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function CustomCursor() {
+  const { lang } = useLanguage();
+  const { uiText } = getPortfolioData(lang);
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [cursorMode, setCursorMode] = useState('default'); // 'default' | 'hover' | 'voir'
 
@@ -67,7 +71,7 @@ export default function CustomCursor() {
     >
       {cursorMode === 'voir' && (
         <span className="text-[11px] font-black tracking-widest text-black uppercase font-display select-none">
-          VOIR
+          {uiText.cursor.view}
         </span>
       )}
     </motion.div>

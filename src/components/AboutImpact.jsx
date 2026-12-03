@@ -1,16 +1,20 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { personalData } from '../data/portfolioData';
+import { getPortfolioData } from '../data/portfolioData';
+import { useLanguage } from '../context/LanguageContext';
 import { Sparkles } from 'lucide-react';
 
 export default function AboutImpact() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
+  const { personalData, uiText } = getPortfolioData(lang);
+  const t = uiText.about;
 
   const titleLines = [
-    { text: "MON IMPACT", color: "text-black" },
-    { text: "À TRAVERS", color: "text-black" },
-    { text: "L'EXPÉRIENCE", color: "text-neutral-400" }
+    { text: t.titleLines[0], color: "text-black" },
+    { text: t.titleLines[1], color: "text-black" },
+    { text: t.titleLines[2], color: "text-neutral-400" }
   ];
 
   return (
@@ -25,10 +29,10 @@ export default function AboutImpact() {
         <div className="flex items-center justify-between">
           <div className="section-pill-light">
             <span className="text-[#10d9a0]">●</span>
-            <span>DES PARCOURS NUMÉRIQUES MEILLEURS</span>
+            <span>{t.pill}</span>
           </div>
           <div className="hidden sm:block text-[11px] font-mono text-neutral-500 uppercase tracking-widest">
-            YOUCODE (UM6P) • 2025–EN COURS
+            {t.schoolMeta}
           </div>
         </div>
 
@@ -72,7 +76,7 @@ export default function AboutImpact() {
               </div>
               <div className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
                 MOHAMED AMINE TELJAOUI<br />
-                <span className="text-black">DÉVELOPPEUR FULL-STACK</span>
+                <span className="text-black">{t.roleBadge}</span>
               </div>
             </div>
           </div>
@@ -80,13 +84,17 @@ export default function AboutImpact() {
           {/* Right: Small Uppercase Bio Paragraph */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6 lg:pt-4">
             <div className="text-[11px] font-mono font-bold tracking-[0.2em] text-neutral-500 uppercase">
-              // PROFIL TECHNIQUE & VISION
+              {t.sectionLabel}
             </div>
             <p className="text-xs sm:text-[13px] font-bold text-neutral-800 leading-relaxed uppercase tracking-wider text-justify border-l-2 border-[#10d9a0] pl-4">
               {personalData.bio}
             </p>
             <div className="text-xs text-neutral-600 font-medium leading-relaxed">
-              Conception d'applications web scalables, sécurisées et performantes avec l'écosystème <strong>MERN Stack</strong> et <strong>Laravel</strong>.
+              {t.subTextPrefix} <strong>MERN Stack</strong> {t.and} <strong>Laravel / Nest.js</strong>.
+            </div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10d9a0]"></span>
+              <span>{t.stageBadge}</span>
             </div>
           </div>
 
